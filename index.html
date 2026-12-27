@@ -72,7 +72,7 @@ button.q[aria-pressed=true]:hover{background:#084fb0;color:#fff}
 .ptab td{padding:8px;border-top:1px solid var(--line);vertical-align:middle;font-size:16px;line-height:1.35}.ptab tr.pr:hover td{background:#eaf6ff}.ptab .c0{width:44px;padding-left:18px}.ptab .c0 input{display:block}.ptab td small{display:block;font-size:14px}.ptab .c3,.ptab .c5,.ptab .c7{white-space:nowrap;font-variant-numeric:tabular-nums}.ptab .c5 small{white-space:normal;max-width:90px}.ptab .pn{padding:4px 0}.ptab .pn:hover{background:none;color:var(--hot)}.ptab .pe td{padding:16px 18px 20px;background:#f6fbff}#p-none{padding:18px}
 .ptab .c8 .ic{width:44px;height:44px}.tags{display:flex;flex-wrap:wrap;gap:4px}.tags button{min-height:28px;padding:0 10px;font-size:14px;font-weight:400;background:#dff3f2;color:#005f68}
 .cr4{display:flex;gap:2px}.g4{display:inline-flex;align-items:center;gap:3px;min-height:36px;min-width:46px;padding:0 4px;background:none;border-radius:8px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.g4.cd{color:#c42420}.g4.cp{color:#26224a}.g4:hover{background:var(--hero)}.g4 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
-.band #bgs{scroll-margin-top:110px;margin-bottom:12px}.facts .wide{grid-column:1/-1}.facts dd small{display:block;font-weight:400}
+.nh{display:flex;align-items:center;justify-content:space-between;gap:10px}.nh h3{margin:0}.nh button:disabled{opacity:.35;cursor:default}.nc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}.nc>span{color:var(--mute);opacity:.5;padding:12px 0}.nd,button.nd,button.nd:hover{--t:#8aa3bd;display:inline-block;min-height:0;padding:0;border-radius:12px;background:color-mix(in srgb,var(--t) 14%,#fff);color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 55%,#fff);font-weight:600}.nd.g{--t:#13a37a}.nd.h{--t:#e0457b}.nd.m{--t:#7b4dff}button.nd{min-height:50px;line-height:1.15;font-variant-numeric:tabular-nums}button.nd i{display:block;height:15px;font:700 13px/15px Onest,sans-serif;color:color-mix(in srgb,var(--t) 80%,#000)}button.nd.q{box-shadow:inset 0 0 0 1px #c9d9e8;background:#ffffffb8}button.nd:hover{box-shadow:inset 0 0 0 2.5px var(--t)}button.nd[aria-pressed=true],button.nd[aria-pressed=true]:hover{background:var(--neon);color:#fff;box-shadow:0 4px 16px #6a2cf066}button.nd[aria-pressed=true] i{color:#fff}.nl{margin-top:14px;font-size:15px}.nl .nd{min-width:24px;text-align:center;margin-left:8px}.nl b{margin-left:8px}#natr,#natd{scroll-margin-top:90px}#natr h3{margin-top:18px}#natr .nt{margin-top:4px;font-size:24px}.fb>.grid.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:12px}.go{position:relative;cursor:pointer}.go .lk::after{content:'';position:absolute;inset:0;border-radius:22px}.go .lk,.go .lk:hover,.go .lk:active{transform:none;background:none}.go .lk:focus-visible{outline:none}.go .lk:focus-visible::after{outline:3px solid var(--vi)}[data-fold]{scroll-margin-top:90px}.gates>.on{scroll-margin-top:90px;margin:12px 0;padding:18px 20px;border:1.5px solid var(--vi);border-radius:22px;background:#ffffffd9;outline:none}.gm h3{margin-top:16px}.band #bgs{scroll-margin-top:110px;margin-bottom:12px}.facts .wide{grid-column:1/-1}.facts dd small{display:block;font-weight:400}
 .pbar{position:sticky;bottom:14px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:fit-content;max-width:100%;margin:16px auto 0;padding:8px 10px 8px 18px;border-radius:30px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 28px #0b4a8a30}
 @media(max-width:520px){.ptool button{flex:1 1 auto;padding:0 10px;font-size:15px}.pbar{padding:6px 8px 6px 14px;gap:4px 6px}.pbar button{padding:0 12px;font-size:15px}.pbar .x{padding:0 6px}}
 @media(min-width:641px) and (max-width:1180px){.ptab tbody{display:grid!important;grid-template-columns:1fr 1fr}.ptab .pe{grid-column:1/-1}.ptab .pr:nth-child(-n+2){border-top:0!important}}
@@ -1068,7 +1068,7 @@ function moonSvg(a, R, x = 0, y = 0) {
   const w = a > 180, k = w ? 360 - a : a, rx = Math.abs(Math.cos(k * Math.PI / 180)) * R;
   return `<g transform="translate(${x} ${y})${w ? ' scale(-1 1)' : ''}"><circle r="${R}" fill="#a9cdec"/><path d="M0 ${-R}A${R} ${R} 0 0 1 0 ${R}A${rx} ${R} 0 0 ${k < 90 ? 0 : 1} 0 ${-R}Z" fill="#fff" stroke="#a9cdec"/><g fill="#26224a" opacity=".12"><circle cx="${R * .3}" cy="${-R * .35}" r="${R * .2}"/><circle cx="${R * .45}" cy="${R * .25}" r="${R * .13}"/><circle cx="${-R * .3}" cy="${R * .1}" r="${R * .24}"/></g></g>`;
 }
-function wheel(T, date) {
+function wheel(T, date, links) {
   const xy = (l, q) => { const a = l * Math.PI / 180; return [(220 - q * Math.cos(a)).toFixed(1), (220 + q * Math.sin(a)).toFixed(1)]; };
   let o = '<circle cx="220" cy="220" r="210" fill="none" stroke="var(--line)"/><circle cx="220" cy="220" r="172" fill="none" stroke="var(--line)"/>';
   for (let i = 0; i < 12; i++) {
@@ -1083,11 +1083,11 @@ function wheel(T, date) {
     const [a, b] = xy(x.lon, 146 - lvl * 25), [c, d] = xy(x.lon, 169), big = x.p === 'Sun' || x.p === 'Moon';
     o += `<path d="M${a} ${b}L${c} ${d}" stroke="var(--sky)" opacity=".6"/><circle cx="${a}" cy="${b}" r="${big ? 14 : 11.5}" fill="${x.p === 'Sun' ? '#ffcf5c' : big ? '#fff' : '#d5ecff'}" stroke="#6ba9dc"/><text class="pl" x="${a}" y="${b}">${GL[x.p]}\uFE0E</text>`;
   });
-  return `<svg class="wheel" viewBox="4 4 432 432" role="img" aria-label="Небо дня: планеты в знаках зодиака">${o}${moonSvg(moonAge(date), 40, 220, 220)}</svg>`;
+  return `<svg class="wheel" viewBox="4 4 432 432" role="img" aria-label="${links ? 'Карта рождения' : 'Небо дня'}: планеты в знаках зодиака">${o}${links ? `<circle cx="220" cy="220" r="58" fill="#ffffff8c" stroke="var(--line)"/>` + links.map(l => { const v = b => xy(T.find(x => x.p === b).lon, 58), [a, b] = v(l.a), [c, d] = v(l.b); return `<path d="M${a} ${b}L${c} ${d}" stroke="${l.A === 90 || l.A === 180 ? '#e0457b' : '#1d8f6f'}" stroke-width="1.6"/>`; }).join('') : moonSvg(moonAge(date), 40, 220, 220)}</svg>`;
 }
 function sky(off) {
   const date = new Date(+midnight(off) + HD.DAY / 2), T = HD.positions(date);
-  return `<div class="split"><div>${wheel(T, date)}</div><div><p>${moonName(moonAge(date))[0].toUpperCase() + moonName(moonAge(date)).slice(1)}. Планеты стоят так в полдень по вашему времени.</p><div class="sk">${T.filter(x => GL[x.p]).map(x => `<div><b>${TX.planet[x.p][0]}</b><span>${SIGN[Math.floor(x.lon / 30)]}, ворота ${x.gate}.${x.line} «${TX.g(x.gate).name}»</span></div>`).join('')}</div></div></div>`;
+  return `<div class="split"><div>${wheel(T, date)}</div><div><p>${moonName(moonAge(date))[0].toUpperCase() + moonName(moonAge(date)).slice(1)}. Это небо дня, оно одно для всех. Ваша натальная карта и расшифровка каждого дня на год открываются кнопкой ниже.</p><p><button type="button" data-act="natgo">Что это значит для меня</button></p><p class="mute">Положение планет на полдень по вашему времени.</p><div class="sk">${T.filter(x => GL[x.p]).map(x => `<div><b>${TX.planet[x.p][0]}</b><span>${SIGN[Math.floor(x.lon / 30)]}, ворота ${x.gate}.${x.line} «${TX.g(x.gate).name}»</span></div>`).join('')}</div></div></div>`;
 }
 { // фон: Большая Медведица в настоящей форме и звёздная пыль в тонах сайта
   const TONE = ['#00b9ea', '#2f8dff', '#4f6bff', '#7b4dff', '#a63df0', '#e03ab4', '#ff4f9a'], SOFT = ['#8fdcf5', '#a9cbff', '#b9b8ff', '#d3bbff', '#ffffff'], B = [[0, 100], [14.2, 55], [32.3, 46.2], [55.6, 38.2], [68.5, 64.7], [100, 43], [99.1, 0]];
@@ -1417,11 +1417,12 @@ const V = {
   },
   map() {
     const p = byId(S.view) || me(), c = chartOf(p), T = TX.type[c.type];
-    const top = `<div class="mt"><div class="seg" role="group" aria-label="Вид карты">${[['hero', 'Герой'], ['body', 'Бодиграф'], ['gold', 'Достаток'], ['game', 'Игра'], ['dates', 'Даты'], ['dream', 'Сон']].map(([k, t]) => `<button data-mapv="${k}" aria-pressed="${S.mapv === k}">${t}</button>`).join('')}</div>${S.people.length > 1 ? `<div class="chips left" role="group" aria-label="Чья карта">${S.people.map(x => `<button class="q" data-who="${esc(x.id)}" aria-pressed="${x.id === p.id}">${esc(x.name)}</button>`).join('')}</div>` : ''}</div>`;
+    const top = `<div class="mt"><div class="seg" role="group" aria-label="Вид карты">${[['hero', 'Герой'], ['body', 'Бодиграф'], ['gold', 'Достаток'], ['game', 'Игра'], ['dates', 'Даты'], ['nat', 'Небо'], ['dream', 'Сон']].map(([k, t]) => `<button data-mapv="${k}" aria-pressed="${S.mapv === k}">${t}</button>`).join('')}</div>${S.people.length > 1 ? `<div class="chips left" role="group" aria-label="Чья карта">${S.people.map(x => `<button class="q" data-who="${esc(x.id)}" aria-pressed="${x.id === p.id}">${esc(x.name)}</button>`).join('')}</div>` : ''}</div>`;
     if (S.mapv === 'hero') return `<section class="band hero"><div class="in">${top}<div id="hero">${heroView(p)}</div></div></section>`;
     if (S.mapv === 'gold') return goldView(p, c, top);
     if (S.mapv === 'game') return gameView(p, c, top);
     if (S.mapv === 'dates') return datesView(p, c, top);
+    if (S.mapv === 'nat') return natView(p, c, top);
     if (S.mapv === 'dream') return dreamView(p, c, top);
     return `<section class="band hero"><div class="in">${top}<div class="split big"><div>
     <h1>${T.n}, ${c.profile}</h1><p class="mute">${esc(born1(p))}</p><p>${esc(T.who)}</p>${facts(c, p)}
@@ -2045,10 +2046,21 @@ const CR = [['Сфинкса', '1 2 7 13', 'Вы показываете напр
 const CL = [['Неповиновения', '1 2', 'Вы идёте своей дорогой, и этим показываете другим, что так можно.'], ['Желаний', '3 50', 'Вы помогаете людям менять правила ради лучшей жизни.'], ['Революции', '4 49', 'Вы приносите людям перемены, когда старое уже не работает.'], ['Отделения', '5 35', 'Вы учите людей держать свой ритм и вовремя отходить в сторону.'], ['Плана', '6 36', 'Через чувства и споры вы помогаете людям расти.'], ['Масок', '7 13', 'Вы ведёте людей, меняя роль под то, что им сейчас нужно.'], ['Неопределённости', '8 14', 'Вы показываете, что можно идти вперёд и без твёрдых гарантий.'], ['Отождествления', '9 16', 'Вы заражаете людей делом, в которое ушли с головой.'], ['Предотвращения', '10 15', 'Вы замечаете, куда лучше не ходить, и бережёте от этого других.'], ['Образования', '11 12', 'Вы передаёте идеи и знания так, что они трогают.'], ['Переворота', '17 18', 'Вы встряхиваете привычные мнения и показываете, что пора исправить.'], ['Утончённости', '19 33', 'Вы делаете жизнь людей тоньше и красивее, чувствуя их нужды.'], ['Двойственности', '20 34', 'Вы соединяете тех, кто делает по-разному, и помогаете действовать сейчас.'], ['Стремления', '21 48', 'Вы доводите до дела глубокие знания и ресурсы.'], ['Осведомления', '22 47', 'Вы сообщаете людям важное, когда у них есть настрой слышать.'], ['Преданности', '23 43', 'Вы упорно несёте людям своё понимание, даже если его приняли не сразу.'], ['Воплощения', '24 44', 'Вы видите, что повторяется у людей, и помогаете не ходить по кругу.'], ['Исцеления', '25 46', 'Рядом с вами людям легче вернуться к телу и открытому сердцу.'], ['Противостояния', '26 45', 'Вы встаёте лицом к лицу там, где надо отстоять ресурсы своих.'], ['Согласования', '27 28', 'Вы помогаете людям найти, ради чего стараться и о ком заботиться.'], ['Трудолюбия', '29 30', 'Вы зажигаете людей и отдаётесь делу целиком.'], ['Альфы', '31 41', 'Люди признают в вас ведущего, и вы даёте им новую мечту.'], ['Ограничения', '32 42', 'Вы показываете, что стоит беречь, а что пора закончить.'], ['Переселения', '37 40', 'Вы ведёте своих туда, где труд и дружба в равновесии.'], ['Индивидуализма', '38 39', 'Вы будите в людях смелость жить по-своему.'], ['Рупора', '51 57', 'Вы раньше других подаёте сигнал, который всех будит.'], ['Требований', '52 58', 'Вы ждёте от людей лучшего и сами показываете, как это сделать.'], ['Циклов', '53 54', 'Вы помогаете людям начинать новое и подниматься выше.'], ['Духа', '55 59', 'Вы сближаетесь через настоящие чувства, а не из вежливости.'], ['Отвлечения', '56 60', 'Вы уводите людей от тупика хорошей историей.'], ['Затемнения', '61 62', 'Вы переводите непонятное на язык деталей.'], ['Господства', '63 64', 'Ваши вопросы и образы меняют то, как думают другие.']];
 const CJ = 'Самовыражения Водителя Мутации Формулирования Привычек Конфликта Взаимодействия Вклада Сосредоточенности Поведения Идей Выражения Слушания Наделения_силой Крайностей Экспериментов Мнений Исправления Потребности Настоящего Контроля Милости Усвоения Осмысления Невинности Хитреца Заботы Рисков Обязательства Судеб Влияния Сохранения Уединения Силы Опыта Кризиса Договоров Противодействия Провокации Отказа Фантазии Завершения Прозрения Бдительности Обладания Счастливого_случая Подавленности Глубины Принципов Ценностей Встряски Неподвижности Начал Стремления Настроений Воодушевления Интуиции Жизненности Стратегии Ограничения Размышления Деталей Сомнений Замешательства'.split(' ').map(x => x.replace('_', ' '));
 const crossOf = c => { const g = c.cross[0], f = L => L.find(x => x[1].split(' ').includes('' + g)); return c.angle === 'juxta' ? ['Крест ' + CJ[g - 1], 'Соединение углов', `Ваш путь держится на одной теме: ${TX.g(g).plus}.`] : c.angle === 'right' ? [`Крест ${f(CR)[0]}`, 'Правый угол', f(CR)[2]] : [`Крест ${f(CL)[0]}`, 'Левый угол', f(CL)[2]]; };
+const CROLE = [['Чем вы светите', 'Солнце личности'], ['На чём стоите', 'Земля личности'], ['Что видят другие', 'Солнце карты тела'], ['Что держит изнутри', 'Земля карты тела']];
 function crossView(c, p) {
-  const x = crossOf(c), alt = [...softOf(p).x].filter(n => n !== x[0]), R = [['Чем вы светите', 'Солнце личности'], ['На чём стоите', 'Земля личности'], ['Что видят другие', 'Солнце карты тела'], ['Что держит изнутри', 'Земля карты тела']];
-  return `<p><b>${x[1]}: ${low(x[0])}.</b> ${x[2]}</p><p>${TX.angle[c.angle][1]}</p>${+p.acc ? `<p class="mute">Время рождения примерное. ${alt.length ? `При точном времени крест может оказаться другим: ${alt.join(', ')}.` : 'В этих пределах имя креста не меняется.'}</p>` : ''}<div class="grid">${c.cross.map((g, i) => { const q = TX.g(g); return `<div><small>${R[i][1]}</small><h3>${R[i][0]}</h3><p><b>${g} ${q.name}.</b> ${cap(q.plus)}.</p><p class="mute">Когда сбились, легко ${q.minus}.</p></div>`; }).join('')}</div>
+  const x = crossOf(c), alt = [...softOf(p).x].filter(n => n !== x[0]), R = CROLE;
+  return `<p><b>${x[1]}: ${low(x[0])}.</b> ${x[2]}</p><p>${TX.angle[c.angle][1]}</p>${+p.acc ? `<p class="mute">Время рождения примерное. ${alt.length ? `При точном времени крест может оказаться другим: ${alt.join(', ')}.` : 'В этих пределах имя креста не меняется.'}</p>` : ''}<p>Нажмите на карточку: откроется полный разбор этих ворот.</p><div class="grid four">${c.cross.map((g, i) => { const q = TX.g(g); return `<div class="go"><small>${R[i][1]}</small><h3>${R[i][0]}</h3><p><b>${g} ${q.name}.</b> ${cap(q.plus)}.</p><p class="mute">Когда сбились, легко ${q.minus}.</p><button type="button" class="lk" data-gx="${g}">Подробнее о воротах ${g}</button></div>`; }).join('')}</div>
   <p style="margin-top:14px"><b>Как этим пользоваться.</b> Крест не цель, за которой надо гнаться. Живите по своей стратегии, и эти четыре темы сами станут заметнее с годами.</p>`;
+}
+// полный разбор ворот креста: линия, центр, каналы
+function gateMore(g, c, p) {
+  const i = c.cross.indexOf(g); if (i < 0) return '';
+  const q = TX.g(g), side = i < 2 ? 'P' : 'D', pl = i % 2 ? 'Earth' : 'Sun', x = c[side].find(y => y.p === pl), L = LIN[x.line], k = HD.CENTER_OF[g], on = c.defined.includes(k);
+  const ch = HD.CHANNELS.filter(a => a.includes(g)).map(a => { const t = TX.c(a.join('-')), o = a[0] === g ? a[1] : a[0]; return c.gates.includes(o) ? `<p><b>Канал ${a.join('-')} ${t.name} включён.</b> ${cap(t.text)}.</p>` : `<p><b>Канал ${a.join('-')} ${t.name} ждёт пару.</b> Не хватает ворот ${o} (${TX.g(o).name}). Он включается рядом с человеком, у которого они есть, или в дни, когда через них идёт планета.</p>`; }).join('');
+  return `<div class="gm"><p><b>В кресте: ${low(CROLE[i][0])}.</b> ${CROLE[i][1]}, линия ${x.line}.</p>
+  <h3>Как вы это проживаете</h3><p><b>Линия ${x.line}, ${low(L[0])}${softOf(p).l.has(side + pl) ? ' (примерно)' : ''}.</b> ${L[1](q)} ${L[2]}</p>
+  <h3>Где это на карте</h3><p><b>${cname(k)}: ${TX.center[k].t}.</b> ${on ? 'Центр определён, тема работает постоянно.' : 'Центр открыт, тема звучит сильнее рядом с другими людьми.'} ${esc(TX.center[k][on ? 'on' : 'off'])}</p>
+  <h3>С чем соединяется</h3>${ch}<div class="rowb"><button type="button" class="q" data-gback="1">Назад к кресту</button></div></div>`;
 }
 // ---------- 16 ликов: по четыре соседних ворот на круге ----------
 const FACE = [['Кали', 'разрушить отжившее, чтобы началось новое'], ['Митра', 'сблизить людей через чувства и доверие'], ['Михаил', 'смело защищать и вести за собой'], ['Янус', 'закончить одно и открыть другое'], ['Майя', 'придать мысли форму, которую видно'], ['Лакшми', 'умножать навыки, опыт и достаток'], ['Парвати', 'держать ритм, тело и дом'], ['Маат', 'навести порядок в словах и фактах'], ['Тот', 'вести, объяснять и соединять людей'], ['Гармония', 'искать мир между людьми и мыслями'], ['Поле Христа', 'любить тело, исправлять и слышать чутьё'], ['Минерва', 'беречь ценное и чувствовать риск'], ['Аид', 'доставать силу и новое из глубины'], ['Прометей', 'приносить людям огонь: идеи и ритм'], ['Вишну', 'сохранять себя и расти с радостью'], ['Хранители колеса', 'чувствовать предел и начинать новый круг']];
@@ -2102,7 +2114,7 @@ function chartFolds(p, c, pre = '') {
     const op = Object.keys(HD.CENTERS).filter(x => !c.defined.includes(x));
     const born = `<p>Расчёт от UTC${c.utc < 0 ? '−' : '+'}${Math.abs(c.utc) / 60}. Момент карты тела: ${c.design.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(' г.', '')}.</p>`;
     const f = (id, ...a) => pre || BG[S.bg][1].includes(id) ? fold(pre + id, ...a) : '';
-    return `${f('cross', `Инкарнационный крест: ${crossOf(c)[0].replace('Крест ', '')}`, crossView(c, p), !pre)}
+    return `${f('cross', `Инкарнационный крест: ${crossOf(c)[0].replace('Крест ', '')}`, `<div data-who="${esc(p.id)}" data-pre="${pre}"></div>` + crossView(c, p), !pre)}
     ${f('live', mine ? 'Как вам жить своим ходом' : 'Как жить своим ходом', `<div class="grid"><div><h3>Стратегия</h3><p>${esc(T.do)}</p></div><div><h3>Что отнимает силы</h3><p>${esc(T.drain)}</p></div><div><h3>Как понять, что вы на месте</h3><p>Верный знак: ${T.sign}. Если часто приходит ${T.not}, вы действуете не своим способом.</p></div><div><h3>Авторитет: ${low(TX.auth[c.authority].n)}</h3><p>${esc(TX.auth[c.authority].h)}</p></div><div><h3>Определённость</h3><p>${esc(TX.parts[c.parts])}</p></div><div><h3>Подсказка тем, кто рядом с ${p.rel === 'me' ? 'вами' : 'этим человеком'}</h3><p>${esc(T.talk)}</p></div></div>`, true)}
     ${f('prof', 'Профиль ' + c.profile, `<div class="grid"><div><h3>Линия ${l1}: ${low(TX.line[l1][0])}</h3><p>${esc(TX.line[l1][1])} Это вы в себе замечаете.</p></div><div><h3>Линия ${l2}: ${low(TX.line[l2][0])}</h3><p>${esc(TX.line[l2][1])} Это чаще видят другие.</p></div></div>`)}
     ${f('lines', 'Линии ворот', linesView(c, p))}
@@ -2115,7 +2127,7 @@ function chartFolds(p, c, pre = '') {
     ${c.channels.length ? f('chan', mine ? 'Каналы: ваши таланты' : 'Каналы: таланты', `<div class="grid">${c.channels.map(x => { const k = x.join('-'), q = TX.c(k); return `<div><h3>${k} ${q.name}</h3><p>${q.text[0].toUpperCase() + q.text.slice(1)}.</p></div>`; }).join('')}</div>`, !pre) : ''}
     ${c.defined.length ? f('def', mine ? 'Ваше постоянное: определённые центры' : 'Постоянное: определённые центры', `<div class="grid">${c.defined.map(k => cen(k, 1)).join('')}</div>`, !pre) : ''}
     ${op.length ? f('open', mine ? 'Где вы учитесь: открытые центры' : 'Где человек учится: открытые центры', `<div class="grid">${op.map(k => cen(k, 0)).join('')}</div>`) : ''}
-    ${f('gates', mine ? 'Все ваши ворота и ключи' : 'Все ворота и ключи', `<p class="mute">«Тело» отмечает карту за 88 градусов Солнца до рождения: это заметнее другим, чем вам.</p><div class="gates">${act.map(({ g, where }) => { const q = TX.g(g); return `<div><b>${g} ${q.name}</b> <small>${where.join('; ')}</small>${keyWay(g)}</div>`; }).join('')}</div>`)}
+    ${f('gates', mine ? 'Все ваши ворота и ключи' : 'Все ворота и ключи', `<p class="mute">«Тело» отмечает карту за 88 градусов Солнца до рождения: это заметнее другим, чем вам.</p><div class="gates">${act.map(({ g, where }) => { const q = TX.g(g); const o = S.gx === pre + p.id + g; return `<div${o ? ' class="on" id="gx" tabindex="-1"' : ''}><b>${g} ${q.name}</b> <small>${where.join('; ')}</small>${keyWay(g)}${o ? gateMore(g, c, p) : ''}</div>`; }).join('')}</div>`)}
     ${pre ? '' : f('all64', 'Все 64 ключа', `<p class="mute">Для любого номера, который вы увидите на карте или в планетах дня.</p><div class="gates">${Array.from({ length: 64 }, (_, i) => `<div><b>${i + 1} ${TX.g(i + 1).name}</b>${keyWay(i + 1)}</div>`).join('')}</div>`)}
     ${f('born', 'Как рассчитано', born)}`;
 }
@@ -2154,6 +2166,111 @@ function datesView(p, c, top) {
   <section class="band"><div class="in"><h2>Большие повороты</h2>${six ? `<p>Шестая линия в профиле добавляет свои этапы. До 30 лет вы пробуете и набиваете шишки, примерно с 30 до 50 смотрите со стороны, после 50 живёте так, что на вас равняются.</p>` : ''}
   ${r.list.map((x, i) => fold('ep' + i, `${x.n}: ${dlong(x.d[0])}`, `<p><b>${x.s}.</b> ${x.what}</p><p><b>Как себя вести.</b> ${x.act}</p><p class="mute">${passes(x)}. Карта ниже построена на ${x.d.length > 1 ? 'первое' : 'это'} совпадение.</p>${retCard(x.d[0], c, 'этого поворота')}`, x.now)).join('')}
   <p class="mute" style="margin-top:18px">Даты посчитаны по положению планет. Это поворотные точки для размышления, а не предсказание событий.</p></div></section>${eraView(c, mine)}`;
+}
+// ---------- натальная карта и год по дням ----------
+const NATP = {
+  Sun: ['ваше Солнце', 'Кто вы и ради чего живёте', 'вы сами и ваше главное дело', 'Сделайте шаг в главном деле.', 'Не доказывайте, кто прав. Сначала отдохните, потом решайте.'],
+  Moon: ['ваша Луна', 'Чувства, дом и привычки', 'чувства, дом и покой', 'Побудьте с близкими или сделайте что-то для дома.', 'Не решайте на эмоциях, дайте чувствам улечься.'],
+  Mercury: ['ваш Меркурий', 'Как вы думаете и говорите', 'мысли, разговоры и бумаги', 'Проведите важный разговор или допишите текст.', 'Перечитайте сообщение, прежде чем отправить.'],
+  Venus: ['ваша Венера', 'Что вы любите и цените', 'отношения, вкус и траты', 'Порадуйте того, кто вам дорог.', 'Отложите крупную покупку и выяснение отношений хотя бы на день.'],
+  Mars: ['ваш Марс', 'Как вы действуете и злитесь', 'силы, напор и злость', 'Займитесь тем, что требует силы.', 'Выпустите пар в движении, а не на людях.'],
+  Jupiter: ['ваш Юпитер', 'Где вам легче расти', 'рост, учёба и удача', 'Попросите, предложите или попробуйте новое.', 'Обещайте вдвое меньше, чем хочется.'],
+  Saturn: ['ваш Сатурн', 'Где вы взрослеете', 'обязанности, сроки и границы', 'Закройте одно давно отложенное дело.', 'Не берите чужую ношу и проверьте сроки.'],
+  Uranus: ['ваш Уран', 'В чём вы не похожи на других', 'свобода и перемены', 'Сделайте привычное по-новому.', 'Не рвите резко. Сначала назовите, что мешает.'],
+  Neptune: ['ваш Нептун', 'Чутьё, вера и мечты', 'чутьё, мечты и доверие', 'Запишите идею и побудьте в тишине.', 'Проверяйте обещания и факты.'],
+  Pluto: ['ваш Плутон', 'Где вы меняетесь глубоко', 'власть, страхи и глубокие перемены', 'Отпустите одну вещь, которая отжила.', 'Не давите на людей и не поддавайтесь давлению.'] };
+const NSH = { Sun: 'ваша суть', Moon: 'чувства', Mercury: 'мысли и слова', Venus: 'отношения', Mars: 'напор', Jupiter: 'рост', Saturn: 'порядок и долг', Uranus: 'свобода', Neptune: 'мечты', Pluto: 'глубина' };
+const TRAN = {
+  Sun: ['Внимание и силы сами идут в эту тему.', 'Тема на виду, и в ней легко поспорить из гордости.'],
+  Mercury: ['Слова и договорённости складываются быстрее.', 'Слова путаются, легко понять друг друга неверно.'],
+  Venus: ['Люди мягче, проще договориться и порадоваться.', 'Хочется приятного прямо сейчас, легко переплатить или обидеться.'],
+  Mars: ['Есть напор, чтобы сдвинуть дело.', 'Напор сильнее обычного, легко сорваться или поторопиться.'],
+  Jupiter: ['Дверь открывается шире: больше возможностей и поддержки.', 'Хочется взять больше, чем унесёте.'],
+  Saturn: ['Усилие даёт прочный результат.', 'Жизнь проверяет тему на прочность: медленнее и строже.'],
+  Uranus: ['Приходит свежий ход, которого вы не ждали.', 'Возможны резкие повороты и желание всё бросить.'],
+  Neptune: ['Чутьё и воображение подсказывают верно.', 'Туман: легко поверить в желаемое.'],
+  Pluto: ['Есть сила изменить это всерьёз.', 'Тема давит изнутри, старое просится на выход.'] };
+const ZMAN = ['прямо и быстро', 'спокойно и основательно', 'через разговор и любопытство', 'бережно, через чувства и дом', 'открыто и щедро, чтобы было видно', 'точно, с вниманием к деталям', 'через согласие и красоту', 'глубоко и до конца', 'широко, через смысл и дорогу', 'серьёзно и на долгий срок', 'по-своему, через людей и новые идеи', 'мягко, через чутьё и воображение'];
+// угол: простое имя, имя в астрологии
+const ASP = { 0: ['встреча', 'соединение'], 60: ['возможность', 'секстиль'], 90: ['трение', 'квадрат'], 120: ['лёгкость', 'трин'], 180: ['напротив', 'оппозиция'] };
+const APT = [0, 60, 90, 120, 180, 240, 270, 300], aspOf = a => a > 180 ? 360 - a : a;
+const NB = Object.keys(NATP), SB = NB.filter(b => b !== 'Moon'), SLOWB = ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'], OWNB = NB.slice(0, 5), YD = 366;
+const d180 = x => ((x % 360) + 540) % 360 - 180;
+// соединение с лёгкой планетой помогает, с тяжёлой давит
+const easy = (t, a) => a === 60 || a === 120 || a === 0 && ['Sun', 'Moon', 'Mercury', 'Venus', 'Jupiter'].includes(t);
+const natLon = p => { const b = HD.toUTC(p.date, p.time, tzOK(p.tz), p.off ?? null).date; return Object.fromEntries(NB.filter(k => k !== 'Moon' || +p.acc < 100).map(k => [k, HD.lon(k, b)])); };
+let skyY = null; const natC = new Map();
+function skyYear() { // где стоят планеты в полночь каждого из 366 дней
+  const k = dkey(midnight(0)); if (skyY?.k === k) return skyY;
+  skyY = { k, L: Array.from({ length: YD + 1 }, (_, i) => { const t = midnight(i), o = {}; SB.forEach(b => o[b] = HD.lon(b, t)); return o; }) }; natC.clear(); return skyY;
+}
+function natYear(p) {
+  const Y = skyYear(), k = [p.date, p.time, p.tz, p.off, p.acc].join('|'); if (natC.has(k)) return natC.get(k);
+  const N = natLon(p), days = Array.from({ length: YD }, () => ({ ev: [], bg: [] })), big = [];
+  SB.forEach(t => Object.keys(N).forEach(n => APT.forEach(a => {
+    const f = i => d180(Y.L[i][t] - N[n] - a), A = aspOf(a), ok = easy(t, A), slow = SLOWB.includes(t), w = (slow ? 4 : t === 'Sun' || t === 'Mars' ? 2 : 1) * (OWNB.includes(n) ? 1 : .5), hit = [];
+    let run = null; const near = [];
+    for (let i = 0; i < YD; i++) {
+      const x = f(i), y = f(i + 1);
+      if (Math.abs(x) < 20 && Math.abs(y) < 20 && (x <= 0 && y > 0 || x >= 0 && y < 0)) { days[i].ev.push({ t, n, A, ok, w, slow }); hit.push(i); }
+      if (slow) { if (Math.abs(x) < 1) { run ??= i; } else if (run !== null) { near.push([run, i - 1]); run = null; } }
+    }
+    if (run !== null) near.push([run, YD - 1]);
+    if (slow) near.forEach(([s, e]) => { for (let i = s; i <= e; i++) days[i].bg.push({ t, n, A, ok, w, till: e }); });
+    if (slow && hit.length && OWNB.includes(n)) big.push({ t, n, A, ok, w, d: hit });
+  })));
+  days.forEach(d => { d.ev.sort((x, y) => y.w - x.w); const g = d.ev.filter(e => e.ok).reduce((s, e) => s + e.w, 0), h = d.ev.filter(e => !e.ok).reduce((s, e) => s + e.w, 0); d.tone = !g && !h ? 'q' : g >= 2 * h ? 'g' : h >= 2 * g ? 'h' : 'm'; d.star = d.ev.some(e => e.slow && OWNB.includes(e.n)); });
+  const r = { N, days, big: big.sort((a, b) => a.d[0] - b.d[0]) }; natC.set(k, r); return r;
+}
+const TONE1 = { g: ['Лёгкий день', '+'], h: ['Напряжённый день', '!'], m: ['Смешанный день', '±'], q: ['Тихий день', ''] };
+const evName = e => `${TX.planet[e.t][0]} и ${NATP[e.n][0]}: ${ASP[e.A][0]}`;
+const evText = e => `<p><b>${evName(e)}</b> <small>(${ASP[e.A][1]})</small>. Тема: ${NATP[e.n][2]}. ${TRAN[e.t][e.ok ? 0 : 1]}${e.A === 180 ? ' Часто это приходит через других людей.' : ''}</p>`;
+function moonHits(N, off) { // точные встречи Луны за сутки, со временем
+  const a = +midnight(off), b = +midnight(off + 1), L = ms => HD.lon('Moon', new Date(ms)), l0 = L(a), l1 = L(b), out = [];
+  Object.keys(N).forEach(n => APT.forEach(q => {
+    const f = l => d180(l - N[n] - q), x = f(l0), y = f(l1); if (!(x <= 0 && y > 0 && y - x < 20)) return;
+    let s = a, e = b; for (let i = 0; i < 11; i++) { const m = (s + e) / 2; f(L(m)) <= 0 ? s = m : e = m; }
+    const A = aspOf(q); out.push({ n, A, at: s, ok: easy('Moon', A) });
+  }));
+  return out.sort((x, y) => x.at - y.at);
+}
+function natDay(p, off) {
+  const Y = natYear(p), d = Y.days[off], M = moonHits(Y.N, off), r = dayOf(p, off), top = d.ev[0], bg = d.bg.filter(b => !d.ev.some(e => e.t === b.t && e.n === b.n && e.A === b.A) && OWNB.includes(b.n)).sort((x, y) => y.w - x.w).slice(0, 3);
+  const back = ['Mercury', 'Venus', 'Mars'].filter(b => d180(skyYear().L[off + 1][b] - skyYear().L[off][b]) < 0), good = [...d.ev.filter(e => e.ok), ...M.filter(e => e.ok)], hard = [...d.ev.filter(e => !e.ok), ...M.filter(e => !e.ok)];
+  const uniq = (l, k) => [...new Set(l.map(e => NATP[e.n][k]))].slice(0, 2).join(' ');
+  const BACK = { Mercury: 'перепроверяйте договорённости и бумаги', Venus: 'не спешите с выводами в отношениях', Mars: 'силы копятся внутри, доводите начатое' };
+  return `<p class="mute">${cap(midnight(off).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(' г.', ''))}</p><h3 class="nt ${d.tone}">${TONE1[d.tone][0]}${top ? `: ${NATP[top.n][2]}` : ''}</h3>
+  ${d.ev.length ? d.ev.slice(0, 4).map(evText).join('') : '<p>Точных совпадений у планет нет. День ведёт Луна, она задаёт настроение по часам.</p>'}
+  <dl class="sw">${good.length ? `<div><dt>Что лучше сделать</dt><dd>${uniq(good, 3)}</dd></div>` : ''}${hard.length ? `<div><dt>Где поберечься</dt><dd>${uniq(hard, 4)}</dd></div>` : ''}</dl>
+  <h3>Луна по часам</h3>${M.length ? `<div class="sk">${M.map(m => `<div><b>${hm(m.at)}</b><span>${cap(NATP[m.n][2])}: ${m.ok ? 'идёт легче' : 'чувствуется острее'}</span></div>`).join('')}</div>` : '<p>Луна в этот день не задевает ваши планеты. Настроение ровное.</p>'}
+  <h3>По дизайну человека</h3><p>${esc(r.strong[0])} ${esc(r.weak[0])}</p><p><b>Шаг дня.</b> ${esc(r.tip)}</p>
+  ${bg.length || back.length ? `<h3>Фон недель</h3>${bg.map(b => `<p><b>${evName(b)}</b>, ${b.till >= YD - 1 ? 'дольше года' : 'до ' + dstr(midnight(b.till))}. ${TRAN[b.t][b.ok ? 0 : 1]}</p>`).join('')}${back.map(b => `<p><b>${TX.planet[b][0]} идёт назад:</b> ${BACK[b]}.</p>`).join('')}` : ''}`;
+}
+const monthOf = off => { const a = midnight(0), b = midnight(off); return (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(); };
+function natCal(p) {
+  const Y = natYear(p), t0 = midnight(0), m = S.nm || 0, f = new Date(t0.getFullYear(), t0.getMonth() + m, 1), n = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate(), pad0 = (f.getDay() + 6) % 7;
+  const cell = i => { const d = new Date(f.getFullYear(), f.getMonth(), i + 1), off = Math.round((d - t0) / HD.DAY); if (off < 0 || off >= YD) return `<span>${i + 1}</span>`; const x = Y.days[off]; return `<button type="button" class="nd ${x.tone}" data-nd="${off}" aria-pressed="${off === (S.nd || 0)}" aria-label="${i + 1}: ${TONE1[x.tone][0].toLowerCase()}${x.star ? ', важный' : ''}">${i + 1}<i aria-hidden="true">${x.star ? '★' : TONE1[x.tone][1]}</i></button>`; };
+  return `<div class="nh"><button type="button" class="q ic" data-nm="${m - 1}" aria-label="Предыдущий месяц" ${m <= 0 ? 'disabled' : ''}>‹</button><h3>${cap(f.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' }).replace(' г.', ''))}</h3><button type="button" class="q ic" data-nm="${m + 1}" aria-label="Следующий месяц" ${m >= 12 ? 'disabled' : ''}>›</button></div>
+  <div class="nc">${['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'].map(x => `<small>${x}</small>`).join('')}${'<span></span>'.repeat(pad0)}${Array.from({ length: n }, (_, i) => cell(i)).join('')}</div>
+  <p class="mute nl"><span class="nd g">+</span> легко <span class="nd h">!</span> напряжённо <span class="nd m">±</span> смешанно <span class="nd q">&nbsp;</span> тихо <b>★</b> важный день</p>`;
+}
+function natLinks(N) { // связи планет внутри карты рождения
+  const k = Object.keys(N), out = [];
+  k.forEach((a, i) => k.slice(i + 1).forEach(b => APT.slice(0, 5).forEach(A => { const o = Math.abs(Math.abs(d180(N[a] - N[b])) - A); if (o <= 4 && (OWNB.includes(a) || OWNB.includes(b))) out.push({ a, b, A, o }); })));
+  return out.sort((x, y) => x.o - y.o);
+}
+function natView(p, c, top) {
+  const mine = p.rel === 'me', born = HD.toUTC(p.date, p.time, tzOK(p.tz), p.off ?? null).date, Y = natYear(p), off = Math.min(S.nd || 0, YD - 1), day = S.nw === 'day', dt = day ? new Date(+midnight(off) + HD.DAY / 2) : born, T = HD.positions(dt).filter(x => GL[x.p] && (day || Y.N[x.p] !== undefined)), links = natLinks(Y.N); figWho = () => [];
+  const LT = { 0: 'слиты вместе: одно сразу включает другое', 60: 'помогают друг другу, если сделать первый шаг', 90: 'спорят. Это трение, и оно же заставляет расти', 120: 'легко дружат. Это дар, который кажется обычным делом', 180: 'тянут в разные стороны. Ищите середину' };
+  return `<section class="band hero"><div class="in">${top}<h1>Натальная карта</h1><p>Небо в минуту рождения${mine ? '' : ' этого человека'}. Оно не меняется. Небо каждого дня движется по нему, и так получается расшифровка дня.</p>${mine ? '' : '<p class="mute">Тексты обращены к тому, чья это карта.</p>'}
+  <div class="seg" role="group" aria-label="Какое небо показать">${[['nat', 'Рождение'], ['day', 'Выбранный день']].map(([k, t]) => `<button type="button" data-nw="${k}" aria-pressed="${(S.nw || 'nat') === k}">${t}</button>`).join('')}</div>
+  <div class="split" style="margin-top:18px"><div>${wheel(T, dt, day ? null : links)}<p class="mute cap">${day ? cap(dstr(dt)) + ', полдень' : esc(born1(p))}</p></div><div class="ns">${T.map(x => { const z = Math.floor(x.lon / 30), g = TX.g(x.gate), n = NATP[x.p]; return fold('ns' + x.p, `${TX.planet[x.p][0]}: ${SIGN[z]}, ворота ${x.gate}`, day ? `<p>Стоит в воротах ${x.gate}.${x.line} «${g.name}». У всех людей в этот день легче ${g.plus}. Труднее не ${g.minus}.</p>` : `<p><b>${n[1]}.</b> У вас это проявляется ${ZMAN[z]}.</p><p>Через ворота ${x.gate}.${x.line} «${g.name}» вы умеете ${g.plus}. Когда сбились, легко ${g.minus}.</p>`); }).join('')}</div></div></div></section>
+  <section class="band soft" id="natd"><div class="in"><h2>Год по дням</h2><p>Нажмите на день. Расшифровка сравнивает его небо с картой рождения. Открыт год вперёд, до ${dlong(midnight(YD - 1))}.</p>${+p.acc ? `<p class="mute">Время рождения примерное. ${+p.acc < 100 ? 'Дни и часы, где участвует натальная Луна, могут немного сдвинуться.' : 'Поэтому натальную Луну расшифровка не учитывает.'}</p>` : ''}
+  <div class="split day" style="margin-top:18px"><div class="card">${natCal(p)}</div><div class="card" id="natr" aria-live="polite">${natDay(p, off)}</div></div></div></section>
+  <section class="band"><div class="in"><h2>Большие темы года</h2><p>Медленные планеты задевают главное в карте. Такая тема длится неделями, а в указанные дни она сильнее всего.</p>
+  ${Y.big.length ? `<div class="grid" style="margin-top:14px">${Y.big.map(e => `<div><small>${e.ok ? 'Помогает' : 'Проверяет'}, ${ASP[e.A][1]}</small><h3>${TX.planet[e.t][0]} и ${NATP[e.n][0]}</h3><p>${cap(NATP[e.n][2])}. ${TRAN[e.t][e.ok ? 0 : 1]}</p><p><b>${e.ok ? 'Что сделать.' : 'Как беречься.'}</b> ${NATP[e.n][e.ok ? 3 : 4]}</p><div class="chips left">${e.d.map(i => `<button type="button" class="q" data-nd="${i}" data-far="1">${dstr(midnight(i))}</button>`).join('')}</div></div>`).join('')}</div>` : '<p>В этом году медленные планеты не задевают главное точно. Год спокойный.</p>'}
+  ${links.length ? `<h2 style="margin-top:34px">Связи внутри карты</h2><p>Как части характера уживаются между собой. Это на всю жизнь.</p><div class="grid" style="margin-top:14px">${links.slice(0, 6).map(l => `<div><small>${cap(ASP[l.A][0])}, ${ASP[l.A][1]}</small><h3>${TX.planet[l.a][0]} и ${TX.planet[l.b][0]}</h3><p>${cap(NSH[l.a])} и ${NSH[l.b]} ${LT[l.A]}.</p></div>`).join('')}</div>` : ''}
+  <p class="mute" style="margin-top:18px">Углы между планетами взяты из классической астрологии, ворота и каналы из дизайна человека. Тексты написаны для этого сайта. Это темы для внимания, а не предсказание событий.</p></div></section>`;
 }
 // ---------- карта сна (Dream Rave): 15 ворот, пять центров, тело считается по Луне ----------
 const DREAM = [
@@ -2406,7 +2523,7 @@ document.addEventListener('click', e => {
   const gc = e.target.closest('[data-cell]'); if (gc) return gmCell(+gc.dataset.cell);
   const g = e.target.closest('[data-gate]'); if (g) { const t = TX.g(+g.dataset.gate); note(`${g.dataset.gate} ${t.name}. Сила: ${t.plus}.`); return; }
   const ly = e.target.closest('[data-layer]'); if (ly) { const [k, v] = ly.dataset.layer.split(':'); layer[k] = k === 'sky' ? v === '1' : v; const i = [...ly.parentElement.children].indexOf(ly); paintFig(); $('#fig .chips').children[i].focus({ preventScroll: true }); return; }
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  const b = e.target.closest('button') || e.target.closest('.go')?.querySelector('button'); if (!b) return; const d = b.dataset;
   if (d.act !== 'redo') S.redo = false; if (d.act !== 'gunlink') S.unl = false;
   if (d.tab) go(d.tab);
   else if (d.off) { S.off = skyOff = +d.off; render(); }
@@ -2425,8 +2542,14 @@ document.addEventListener('click', e => {
   else if (d.act === 'slots') $('.lvl').scrollIntoView({ block: 'start' });
   else if (d.gm) gmMove(d.gm);
   else if (d.ga) gmAnswer(+d.ga);
+  else if (d.act === 'natgo') { S.view = null; S.mapv = 'nat'; S.nd = Math.max(0, S.off); S.nm = monthOf(S.nd); go('map'); $('#natd').scrollIntoView({ block: 'start' }); }
+  else if (d.nw) { S.nw = d.nw; render(); $(`[data-nw="${d.nw}"]`).focus({ preventScroll: true }); }
+  else if (d.nm) { S.nm = +d.nm; render(); ($(`[data-nm="${S.nm + (S.nm >= +d.nm ? 1 : -1)}"]:not(:disabled)`) || $('[data-nm]:not(:disabled)'))?.focus({ preventScroll: true }); }
+  else if (d.nd) { S.nd = +d.nd; S.nm = monthOf(S.nd); render(); $(`.nc [data-nd="${d.nd}"]`)?.focus({ preventScroll: true }); if (d.far || innerWidth <= 760) $(d.far && innerWidth > 760 ? '#natd' : '#natr').scrollIntoView({ block: 'start' }); }
   else if (d.bg) { S.bg = d.bg; render(); $(`[data-bg="${d.bg}"]`).focus({ preventScroll: true }); }
   else if (d.cross) { S.bg = 'me'; S.fold.cross = true; render(); $('#bgs').scrollIntoView({ block: 'start' }); $('[data-fold=cross] summary').focus({ preventScroll: true }); }
+  else if (d.gx) { const w = b.closest('.fb').querySelector('[data-who]').dataset; S.gx = w.pre + w.who + d.gx; S.gpre = w.pre; if (!w.pre) S.bg = 'gates'; S.fold[w.pre + 'gates'] = true; render(); $('#gx').scrollIntoView({ block: 'start' }); $('#gx').focus({ preventScroll: true }); }
+  else if (d.gback) { const k = S.gpre + 'cross'; if (!S.gpre) S.bg = 'me'; S.fold[k] = true; render(); const x = $(`[data-fold="${k}"]`); x.scrollIntoView({ block: 'start' }); x.querySelector('summary').focus({ preventScroll: true }); }
   else if (d.dg) { const g = +d.dg, a = S.dr.g; S.dr.g = a.includes(g) ? a.filter(x => x !== g) : [...a, g].slice(-3); paintGuess(`[data-dg="${g}"]`); }
   else if (d.df) { S.dr.f = S.dr.f === d.df ? null : d.df; paintGuess(`[data-df="${d.df}"]`); }
   else if (d.pt) { S.path = { t: d.pt, on: [] }; paintPath(`[data-pt="${d.pt}"]`); }
